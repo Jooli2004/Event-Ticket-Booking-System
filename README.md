@@ -1,7 +1,7 @@
 # Event Ticket Booking System
 ## 🚀 Live Demo
 
-(https://event-ticket-booking-frontend-m0em.onrender.com)
+https://event-ticket-booking-frontend-m0em.onrender.com
 
 
 A full-stack web application for browsing events, booking tickets, managing bookings, and handling event administration.
