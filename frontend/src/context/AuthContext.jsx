@@ -1,7 +1,7 @@
-import { createContext, useContext, useState } from "react";
-import api from "../api/axios";
 
-const AuthContext = createContext(null);
+import { useState } from "react";
+import api from "../api/axios";
+import { AuthContext } from "./AuthContext.js";
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
@@ -43,12 +43,8 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider
-      value={{ user, token, login, register, logout }}
-    >
+    <AuthContext.Provider value={{ user, token, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );
 };
-
-export const useAuth = () => useContext(AuthContext);

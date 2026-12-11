@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import api from "../api/axios";
 
@@ -23,7 +24,33 @@ function MyBookings() {
   };
 
   useEffect(() => {
-    fetchBookings();
+    let isActive = true;
+
+    const loadBookings = async () => {
+      try {
+        const response = await api.get("/bookings/my-bookings");
+
+        if (isActive) {
+          setBookings(response.data.bookings || []);
+        }
+      } catch (err) {
+        if (isActive) {
+          setError(
+            err.response?.data?.message || "Unable to load your bookings."
+          );
+        }
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadBookings();
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
   const handleCancel = async (bookingId) => {
@@ -43,7 +70,9 @@ function MyBookings() {
     }
   };
 
-  if (loading) return <p className="page-container">Loading bookings...</p>;
+  if (loading) {
+    return <p className="page-container">Loading bookings...</p>;
+  }
 
   return (
     <main className="page-container">

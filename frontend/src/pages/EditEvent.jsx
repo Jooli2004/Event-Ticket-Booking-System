@@ -33,7 +33,28 @@ function EditEvent() {
   };
 
   useEffect(() => {
-    fetchEvents();
+    let isActive = true;
+
+    api.get("/events")
+      .then((response) => {
+        if (isActive) {
+          setEvents(response.data.events || []);
+        }
+      })
+      .catch((err) => {
+        if (isActive) {
+          setError(err.response?.data?.message || "Unable to load events.");
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
   const handleChange = (event) => {
